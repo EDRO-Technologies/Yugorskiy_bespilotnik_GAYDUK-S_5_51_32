@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Parking AI - Админ</title>
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+    <link rel="stylesheet" href="/static/css/common.css">
+    <link rel="stylesheet" href="/static/css/admin.css">
+    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" defer></script>
+    <script src="https://cdn.jsdelivr.net/npm/hls.js@latest" defer></script>
+    <script src="/static/js/shared.js" defer></script>
+    <script src="/static/js/admin.js" defer></script>
+</head>
+<body class="app-body">
+    <div id="loginOverlay" class="login-overlay">
+        <div class="login-card">
+            <div class="eyebrow">Parking AI</div>
+            <h1>Вход администратора</h1>
+            <p class="muted">Авторизуйтесь для управления зонами парковки.</p>
+
+            <input type="text" id="username" class="input" placeholder="Логин" autocomplete="off">
+            <input type="password" id="password" class="input" placeholder="Пароль">
+            <button id="loginBtn" class="primary-button full-width">Войти</button>
+            <p id="loginError" class="error-text"></p>
+        </div>
+    </div>
+
+    <div id="mainUI" class="hidden">
+        <div class="panel page-panel admin-panel">
+            <div class="panel-header">
+                <div>
+                    <div class="eyebrow">Parking AI</div>
+                    <h1>Панель администратора</h1>
+                </div>
+                <div class="panel-badge">Редактирование зон</div>
+            </div>
+
+            <div class="panel-section">
+                <div class="section-title">Камеры</div>
+                <div id="cameraList" class="camera-list"></div>
+            </div>
+        </div>
+
+        <div id="map"></div>
+    </div>
+
+    <div id="zoneEditorModal" class="modal">
+        <div class="modal-card">
+            <div class="modal-header">
+                <div>
+                    <div class="eyebrow">Редактор</div>
+                    <h2>Зоны парковки</h2>
+                </div>
+                <button id="closeModalBtn" class="ghost-button">Закрыть</button>
+            </div>
+
+            <div class="canvas-frame">
+                <canvas id="zoneCanvas" width="800" height="450"></canvas>
+            </div>
+
+            <div class="modal-help muted">
+                Зажмите левую кнопку мыши, чтобы нарисовать новую зону. Кликните по существующей зоне, чтобы удалить её.
+            </div>
+
+            <div class="modal-actions">
+                <button id="clearZonesBtn" class="danger-button">Очистить все</button>
+                <button id="saveZonesBtn" class="primary-button">Сохранить</button>
+            </div>
+        </div>
+    </div>
+</body>
+</html>

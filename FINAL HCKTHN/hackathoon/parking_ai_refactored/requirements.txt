@@ -1,0 +1,9 @@
+fastapi
+uvicorn
+sqlalchemy
+httpx
+numpy
+opencv-python
+torch
+ultralytics
+python-multipart
